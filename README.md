@@ -17,6 +17,17 @@ A premium, full-stack customer support ticketing workspace designed for modern e
 
 ---
 
+## 🔑 Demo Test Accounts
+
+You can log in and explore all roles using these default credentials:
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Super Administrator** | `admin@example.com` | `Admin123` |
+| **Customer** | `pk146812@gmail.com` | `Password123` |
+
+---
+
 ## 🛠 Tech Stack
 
 ### Backend
@@ -68,9 +79,9 @@ Open **`http://localhost:3001`** in your browser.
    * `SPRING_DATASOURCE_URL` = `jdbc:postgresql://<HOSTNAME>/<DB_NAME>?sslmode=require`
    * `SPRING_DATASOURCE_USERNAME` = `<USERNAME>`
    * `SPRING_DATASOURCE_PASSWORD` = `<PASSWORD>`
-   * `SPRING_MAIL_USERNAME` = `romeokanhai@gmail.com`
-   * `SPRING_MAIL_PASSWORD` = `qrmj rrtg wovv opoy`
-   * `JWT_SECRET` = `q7ocb/VPPlktpDJHleXtRvcS0jLC3pDGXJSedsbqOtCjWfbu29L9UGRnxunOlCkoxx0YgCNodmV1aDnZxCUA0g==`
+   * `SPRING_MAIL_USERNAME` = `<YOUR_EMAIL>`
+   * `SPRING_MAIL_PASSWORD` = `<GMAIL_APP_PASSWORD>`
+   * `JWT_SECRET` = `<YOUR_JWT_SECRET_STRING>`
 
 ### Frontend (Vercel Client)
 1. Add a new Vercel project linking this repository.
