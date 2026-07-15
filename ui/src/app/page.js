@@ -684,6 +684,7 @@ export default function Home() {
                     value={authFullName}
                     onChange={(e) => setAuthFullName(e.target.value)}
                     className="input-field pl-10 input-with-icon"
+                    style={{ paddingLeft: '2.75rem' }}
                     placeholder="John Doe"
                   />
                 </div>
@@ -700,6 +701,7 @@ export default function Home() {
                   value={authEmail}
                   onChange={(e) => setAuthEmail(e.target.value)}
                   className="input-field pl-10 input-with-icon"
+                  style={{ paddingLeft: '2.75rem' }}
                   placeholder="name@example.com"
                 />
               </div>
@@ -715,6 +717,7 @@ export default function Home() {
                   value={authPassword}
                   onChange={(e) => setAuthPassword(e.target.value)}
                   className="input-field pl-10 input-with-icon"
+                  style={{ paddingLeft: '2.75rem' }}
                   placeholder="••••••••"
                 />
               </div>
@@ -1040,6 +1043,7 @@ export default function Home() {
                       onKeyDown={(e) => e.key === 'Enter' && loadTickets(0)}
                       placeholder="Search title / description..."
                       className="input-field pl-10 input-with-icon"
+                      style={{ paddingLeft: '2.75rem' }}
                     />
                   </div>
 
