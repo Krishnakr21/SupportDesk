@@ -15,7 +15,7 @@ public interface UserMapper {
     @Mapping(target = "failedAttempts", constant = "0")
     @Mapping(target = "deleted", constant = "false")
     @Mapping(target = "role",
-            expression = "java(com.example.ticketsystem.model.enums.Role.CUSTOMER)")
+            expression = "java(com.supportdesk.ticketsystem.model.enums.Role.CUSTOMER)")
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     @Mapping(target = "version", ignore = true)
@@ -27,7 +27,7 @@ public interface UserMapper {
     @Mapping(target = "failedAttempts", constant = "0")
     @Mapping(target = "deleted", constant = "false")
     @Mapping(target = "role",
-            expression = "java(com.example.ticketsystem.model.enums.Role.AGENT)")
+            expression = "java(com.supportdesk.ticketsystem.model.enums.Role.AGENT)")
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     @Mapping(target = "version", ignore = true)

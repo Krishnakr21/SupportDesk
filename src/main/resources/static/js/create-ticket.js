@@ -2,7 +2,7 @@ const token = localStorage.getItem("token");
 if (!token) window.location.href = "index.html";
 
 /* ================= LOAD CATEGORIES ================= */
-fetch("http://localhost:8080/api/categories", {
+fetch("/api/categories", {
   headers: { "Authorization": "Bearer " + token }
 })
 .then(res => res.json())
@@ -19,7 +19,7 @@ fetch("http://localhost:8080/api/categories", {
 });
 
 /* ================= LOAD PRIORITIES ================= */
-fetch("http://localhost:8080/api/priorities", {
+fetch("/api/priorities", {
   headers: { "Authorization": "Bearer " + token }
 })
 .then(res => res.json())
@@ -48,7 +48,7 @@ function createTicket() {
     return;
   }
 
-  fetch("http://localhost:8080/api/tickets", {
+  fetch("/api/tickets", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

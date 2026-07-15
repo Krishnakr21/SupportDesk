@@ -40,7 +40,7 @@ function createCustomer(event) {
   }
 
   withButtonLock(btn, () =>
-    fetch("http://localhost:8080/api/admin/users/create-customer", {
+    fetch("/api/admin/users/create-customer", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -40,7 +40,7 @@ function setupRoleFilters() {
 
 /* ================= LOAD AGENTS ================= */
 function loadAgentsForFilter() {
-  fetch("http://localhost:8080/api/admin/user-queries/agents", {
+  fetch("/api/admin/user-queries/agents", {
     headers: { Authorization: "Bearer " + token }
   })
     .then(res => res.json())
@@ -89,7 +89,7 @@ function loadTickets() {
     else if (agentValue) params.append("agentId", agentValue);
   }
 
-  fetch(`http://localhost:8080/api/tickets/search?${params}`, {
+  fetch(`/api/tickets/search?${params}`, {
     headers: { Authorization: "Bearer " + token }
   })
     .then(res => res.json())

@@ -31,7 +31,7 @@ function loadUsers(page = 0) {
     );
 
     fetch(
-        `http://localhost:8080/api/admin/users/search?keyword=${keyword}&page=${currentPage}&size=${pageSize}&sort=${currentSort}`,
+        `/api/admin/users/search?keyword=${keyword}&page=${currentPage}&size=${pageSize}&sort=${currentSort}`,
         {
             headers: { Authorization: "Bearer " + token }
         }
@@ -118,7 +118,7 @@ function prevPage() {
 function toggleStatus(userId, status, btn) {
     withButtonLock(btn, () =>
         fetch(
-            `http://localhost:8080/api/admin/users/${userId}/${
+            `/api/admin/users/${userId}/${
                 status === "ACTIVE" ? "deactivate" : "activate"
             }`,
             {

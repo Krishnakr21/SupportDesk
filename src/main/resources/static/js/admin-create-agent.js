@@ -40,7 +40,7 @@ function createAgent(event) {
   }
 
   withButtonLock(btn, () =>
-    fetch("http://localhost:8080/api/admin/users/create-agent", {
+    fetch("/api/admin/users/create-agent", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

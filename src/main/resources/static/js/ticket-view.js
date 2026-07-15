@@ -49,7 +49,7 @@ if (!ticketId) {
 }
 
 /* ================= LOAD TICKET ================= */
-fetch(`http://localhost:8080/api/tickets/${ticketId}`, {
+fetch(`/api/tickets/${ticketId}`, {
   headers: { Authorization: "Bearer " + token },
 })
   .then((res) => {
@@ -227,7 +227,7 @@ function bindEditButton(ticket) {
 }
 
 function loadPriorities(selectedId) {
-  fetch("http://localhost:8080/api/priorities", {
+  fetch("/api/priorities", {
     headers: { Authorization: "Bearer " + token }
   })
     .then(res => res.json())
@@ -246,7 +246,7 @@ function loadPriorities(selectedId) {
 }
 
 function loadCategories(selectedId) {
-  fetch("http://localhost:8080/api/categories", {
+  fetch("/api/categories", {
     headers: { Authorization: "Bearer " + token }
   })
     .then(res => res.json())
@@ -274,7 +274,7 @@ function updateTicket() {
       categoryId: document.getElementById("editCategory").value
     };
 
-    return fetch(`http://localhost:8080/api/tickets/${ticketId}`, {
+    return fetch(`/api/tickets/${ticketId}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -346,7 +346,7 @@ function addStatusButton(label, status) {
 }
 
 function updateStatus(status) {
-  fetch(`http://localhost:8080/api/tickets/${ticketId}/status`, {
+  fetch(`/api/tickets/${ticketId}/status`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -376,7 +376,7 @@ function renderAssignAgent(ticket) {
 
   card.style.display = "block";
 
-  fetch("http://localhost:8080/api/admin/user-queries/agents", {
+  fetch("/api/admin/user-queries/agents", {
     headers: { Authorization: "Bearer " + token },
   })
     .then((res) => res.json())
@@ -399,7 +399,7 @@ function assignAgent(event) {
   if (!agentId) return alert("Select an agent");
 
   withButtonLock(btn, () => // ✅ ADD
-    fetch(`http://localhost:8080/api/admin/tickets/${ticketId}/assign`, {
+    fetch(`/api/admin/tickets/${ticketId}/assign`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -436,7 +436,7 @@ function lockAgentInputsIfNeeded(ticket) {
 
 /* ================= COMMENTS ================= */
 function loadComments() {
-  fetch(`http://localhost:8080/api/tickets/${ticketId}/comments`, {
+  fetch(`/api/tickets/${ticketId}/comments`, {
     headers: { Authorization: "Bearer " + token },
   })
     .then((res) => res.json())
@@ -458,7 +458,7 @@ function addComment() {
   if (!text) return;
 
   withButtonLock(btn, () => // ✅ ADD
-    fetch(`http://localhost:8080/api/tickets/${ticketId}/comments`, {
+    fetch(`/api/tickets/${ticketId}/comments`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -475,7 +475,7 @@ function addComment() {
 
 /* ================= ATTACHMENTS ================= */
 function loadAttachments() {
-  fetch(`http://localhost:8080/api/tickets/${ticketId}/attachments`, {
+  fetch(`/api/tickets/${ticketId}/attachments`, {
     headers: { Authorization: "Bearer " + token },
   })
     .then((res) => res.json())
@@ -500,7 +500,7 @@ function uploadFile(event) {
     const formData = new FormData();
     formData.append("file", file);
 
-    return fetch(`http://localhost:8080/api/tickets/${ticketId}/attachments`, {
+    return fetch(`/api/tickets/${ticketId}/attachments`, {
       method: "POST",
       headers: { Authorization: "Bearer " + token },
       body: formData,
@@ -510,7 +510,7 @@ function uploadFile(event) {
 function cloneTicket() {
   if (!confirm("Are you sure you want to clone this ticket?")) return;
 
-  fetch(`http://localhost:8080/api/admin/tickets/${ticketId}/clone`, {
+  fetch(`/api/admin/tickets/${ticketId}/clone`, {
     method: "POST",
     headers: {
       Authorization: "Bearer " + token

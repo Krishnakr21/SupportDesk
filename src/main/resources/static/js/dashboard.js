@@ -37,7 +37,7 @@ function logout() {
    🟢 DASHBOARD METRICS (ROLE-AWARE & BACKEND-CORRECT)
    ========================================================= */
 function loadDashboardMetrics() {
-  fetch("http://localhost:8080/api/dashboard/summary", {
+  fetch("/api/dashboard/summary", {
     headers: {
       Authorization: "Bearer " + token
     }
@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function exportTickets() {
-  fetch("http://localhost:8080/api/admin/reports/tickets", {
+  fetch("/api/admin/reports/tickets", {
     headers: {
       Authorization: "Bearer " + token
     }

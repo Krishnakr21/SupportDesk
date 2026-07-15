@@ -7,7 +7,7 @@ let categoriesCache = [];
 document.addEventListener("DOMContentLoaded", loadCategories);
 
 function loadCategories() {
-  fetch("http://localhost:8080/api/admin/categories", {
+  fetch("/api/admin/categories", {
     headers: { Authorization: "Bearer " + token }
   })
     .then(res => res.json())
@@ -68,7 +68,7 @@ function createCategory() {
   withButtonLock(
     document.querySelector(".card .btn"),
     () =>
-      fetch("http://localhost:8080/api/admin/categories/create", {
+      fetch("/api/admin/categories/create", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -93,7 +93,7 @@ function toggleCategory(id, btn) {
   if (!c) return;
 
   withButtonLock(btn, () =>
-    fetch(`http://localhost:8080/api/admin/categories/${id}`, {
+    fetch(`/api/admin/categories/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -113,7 +113,7 @@ function deleteCategory(id, btn) {
   if (!confirm("Delete this category?")) return;
 
   withButtonLock(btn, () =>
-    fetch(`http://localhost:8080/api/admin/categories/${id}`, {
+    fetch(`/api/admin/categories/${id}`, {
       method: "DELETE",
       headers: { Authorization: "Bearer " + token }
     }).then(loadCategories)

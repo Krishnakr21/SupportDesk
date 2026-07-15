@@ -40,7 +40,7 @@ document.getElementById("error").innerText = "";
   const btn = event.target; // 🔒 capture button
 
   withButtonLock(btn, () =>
-    fetch("http://localhost:8080/api/auth/login", {
+    fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

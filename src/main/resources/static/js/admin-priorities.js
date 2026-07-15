@@ -7,7 +7,7 @@ let prioritiesCache = [];
 document.addEventListener("DOMContentLoaded", loadPriorities);
 
 function loadPriorities() {
-  fetch("http://localhost:8080/api/admin/priorities", {
+  fetch("/api/admin/priorities", {
     headers: { Authorization: "Bearer " + token }
   })
     .then(res => res.json())
@@ -87,7 +87,7 @@ function renderPriorities(list) {
      withButtonLock(
        document.querySelector(".card .btn"),
        () =>
-         fetch("http://localhost:8080/api/admin/priorities/create", {
+         fetch("/api/admin/priorities/create", {
            method: "POST",
            headers: {
              "Content-Type": "application/json",
@@ -114,7 +114,7 @@ function togglePriority(id, btn) {
   if (!p) return;
 
   withButtonLock(btn, () =>
-    fetch(`http://localhost:8080/api/admin/priorities/${id}`, {
+    fetch(`/api/admin/priorities/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -134,7 +134,7 @@ function deletePriority(id, btn) {
   if (!confirm("Delete this priority?")) return;
 
   withButtonLock(btn, () =>
-    fetch(`http://localhost:8080/api/admin/priorities/${id}`, {
+    fetch(`/api/admin/priorities/${id}`, {
       method: "DELETE",
       headers: { Authorization: "Bearer " + token }
     }).then(loadPriorities)

@@ -4,7 +4,7 @@ if (!token) window.location.href = "index.html";
 const ticketId = new URLSearchParams(window.location.search).get("id");
 if (!ticketId) window.location.href = "ticket-history.html";
 
-fetch(`http://localhost:8080/api/tickets/${ticketId}`, {
+fetch(`/api/tickets/${ticketId}`, {
   headers: { Authorization: "Bearer " + token }
 })
   .then(res => res.json())

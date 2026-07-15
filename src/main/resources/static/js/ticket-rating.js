@@ -2,7 +2,7 @@
 
 function loadRating(ticket) {
 
-  fetch(`http://localhost:8080/api/tickets/${ticketId}/rating`, {
+  fetch(`/api/tickets/${ticketId}/rating`, {
     headers: {
       Authorization: "Bearer " + token
     }
@@ -55,7 +55,7 @@ function submitRating() {
     return;
   }
 
-  fetch(`http://localhost:8080/api/tickets/${ticketId}/rating`, {
+  fetch(`/api/tickets/${ticketId}/rating`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

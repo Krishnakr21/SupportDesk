@@ -34,7 +34,7 @@ function loadTickets() {
   if (role === "AGENT") params.append("assignedToMe", "true");
   // ADMIN → no filter
 
-  fetch(`http://localhost:8080/api/tickets/search?${params}`, {
+  fetch(`/api/tickets/search?${params}`, {
     headers: { Authorization: "Bearer " + token }
   })
     .then(res => res.json())
