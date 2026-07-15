@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="layout">
+    <div id="sidebar"></div>
+
+    <div class="main ticket-view">
+
+    <div class="ticket-header">
+        <h2 id="ticketTitle">Loading...</h2>
+        <div id="cloneInfo" class="clone-info" style="display:none;"></div>
+        <div id="assignmentBadge"></div>
+    </div>
+
+        <!-- TICKET META -->
+        <div class="card">
+            <div class="detail-grid">
+                <div><label>Status</label><div id="ticketStatus"></div></div>
+                <div><label>Priority</label><div id="ticketPriority"></div></div>
+                <div><label>Category</label><div id="ticketCategory"></div></div>
+                <div><label>Created</label><div id="ticketCreated"></div></div>
+                <div><label>SLA Deadline</label><div id="ticketSla"></div></div>
+            </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="card">
+            <h3>Description</h3>
+            <p id="ticketDescription" class="ticket-description"></p>
+
+            <button class="btn" id="editTicketBtn" style="display:none;">
+                Edit Ticket
+            </button>
+
+            <!-- ADD THIS -->
+            <button class="btn" id="cloneTicketBtn"
+                    style="display:none;"
+                    onclick="cloneTicket()">
+                Clone Ticket
+            </button>
+        </div>
+
+        <!-- EDIT FORM -->
+        <div class="card" id="editTicketCard" style="display:none;">
+            <h3>Edit Ticket</h3>
+
+            <input type="text" id="editTitle" placeholder="Title">
+
+            <textarea id="editDescription" placeholder="Description"></textarea>
+
+            <select id="editPriority"></select>
+            <select id="editCategory"></select>
+
+            <br><br>
+            <button class="btn" id="saveEditBtn" onclick="updateTicket()">Save</button>
+            <button class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+        </div>
+        <br>
+
+        <!-- STATUS ACTIONS -->
+        <div class="card">
+            <h3>Status Actions</h3>
+            <div id="statusButtons"></div>
+        </div>
+
+        <br>
+
+        <!-- ASSIGN AGENT (ADMIN ONLY) -->
+        <div class="card" id="assignAgentCard" style="display:none;">
+            <h3>Assign Agent</h3>
+
+            <select id="agentSelect">
+                <option value="">-- Select Agent --</option>
+            </select>
+
+            <br><br>
+            <button class="btn" onclick="assignAgent(event)">Assign Agent</button>
+        </div>
+
+        <br>
+
+        <!-- COMMENTS -->
+        <div class="card">
+            <h3>Comments</h3>
+
+            <textarea id="commentText" placeholder="Add a comment..."></textarea>
+            <button class="btn" id="commentBtn" onclick="addComment()">Add Comment</button>
+
+            <ul id="commentList"></ul>
+        </div>
+
+        <br>
+
+        <!-- ATTACHMENTS -->
+        <div class="card">
+            <h3>Attachments</h3>
+
+            <input type="file" id="fileInput">
+            <button class="btn" onclick="uploadFile(event)">Upload</button>
+            <ul id="attachmentList"></ul>
+        </div>
+        <!-- ================= TICKET RATING ================= -->
+        <div class="card" id="ratingCard" style="display:none;">
+            <h3>Ticket Rating</h3>
+
+            <!-- VIEW RATING -->
+            <div id="ratingView" style="display:none;">
+                <p><b>Rating:</b> <span id="ratingStars"></span></p>
+                <p><b>Feedback:</b> <span id="ratingFeedback"></span></p>
+                <p><b>Rated By:</b> <span id="ratingCustomer"></span></p>
+            </div>
+
+            <!-- CUSTOMER RATE FORM -->
+            <div id="ratingForm" style="display:none;">
+                <label>Rate this ticket:</label>
+                <select id="ratingValue">
+                    <option value="">-- Select --</option>
+                    <option value="1">1 </option>
+                    <option value="2">2 </option>
+                    <option value="3">3 </option>
+                    <option value="4">4 </option>
+                    <option value="5">5 </option>
+                </select>
+
+                <br><br>
+
+                <textarea id="ratingFeedbackText" placeholder="Optional feedback"></textarea>
+
+                <br><br>
+
+                <button class="btn" onclick="submitRating()">Submit Rating</button>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/ticket-view.js"></script>
+<script src="js/ticket-rating.js"></script>
+</body>
+</html>

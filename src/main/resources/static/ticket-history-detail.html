@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket History Detail</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="layout">
+    <div id="sidebar"></div>
+
+    <div class="main">
+
+        <div class="ticket-header">
+            <h2 id="ticketTitle">Ticket History</h2>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Type</th>
+                    <th>Old Value</th>
+                    <th>New Value</th>
+                    <th>By</th>
+                    <th>Comment</th>
+                </tr>
+                </thead>
+                <tbody id="historyTable">
+                <tr>
+                    <td colspan="6" style="text-align:center;color:#64748b">
+                        Loading history...
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/ticket-history-detail.js"></script>
+</body>
+</html>

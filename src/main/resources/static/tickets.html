@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tickets</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="layout">
+    <div id="sidebar"></div>
+
+    <div class="main">
+        <h2>Tickets</h2>
+
+        <!-- FILTER BAR -->
+        <div class="card">
+            <div class="filter-bar">
+
+                <div>
+                    <label>From</label>
+                    <input type="date" id="startDateFilter">
+                </div>
+
+                <div>
+                    <label>To</label>
+                    <input type="date" id="endDateFilter">
+                </div>
+
+                <div>
+                    <label>Status</label>
+                    <select id="statusFilter">
+                        <option value="">All</option>
+                        <option value="OPEN">OPEN</option>
+                        <option value="IN_PROGRESS">IN_PROGRESS</option>
+                        <option value="RESOLVED">RESOLVED</option>
+                        <option value="CLOSED">CLOSED</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Sort By</label>
+                    <select id="sortFilter">
+                        <option value="createdAt,desc">Newest</option>
+                        <option value="createdAt,asc">Oldest</option>
+                        <option value="priority.slaHours,asc">Priority</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Keyword</label>
+                    <input type="text" id="keywordFilter" placeholder="Search title / description">
+                </div>
+
+                <!-- ADMIN ONLY -->
+                <div id="adminAgentFilter" style="display:none;">
+                    <label>Agent</label>
+                    <select id="agentFilter">
+                        <option value="">All</option>
+                        <option value="UNASSIGNED">Unassigned</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="currentPage=0;loadTickets()">Apply</button>
+                <button class="btn" onclick="resetFilters()">Reset</button>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Created</th>
+                </tr>
+                </thead>
+
+                <tbody id="ticketTable">
+                <tr>
+                    <td colspan="5" style="text-align:center;color:#64748b">
+                        Loading tickets...
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <!-- PAGINATION -->
+            <div class="pagination">
+                <button class="btn" id="prevBtn" onclick="prevPage()">Prev</button>
+                <span id="pageInfo">Page 1</span>
+                <button class="btn" id="nextBtn" onclick="nextPage()">Next</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/tickets.js"></script>
+</body>
+</html>

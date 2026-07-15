@@ -1,0 +1,58 @@
+spring.application.name=ticketsystem
+
+# -----------------------------------------
+# PostgreSQL Database Configuration
+# -----------------------------------------
+spring.datasource.url=jdbc:postgresql://localhost:5432/ticketsystem
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_POSTGRES_PASSWORD
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# -----------------------------------------
+# JPA / Hibernate Settings
+# -----------------------------------------
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+
+# -----------------------------------------
+# File Upload Settings
+# -----------------------------------------
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=15MB
+
+
+# -----------------------------------------
+# MinIO Configuration
+# -----------------------------------------
+minio.url=http://localhost:9000
+minio.access-key=YOUR_MINIO_ACCESS_KEY
+minio.secret-key=YOUR_MINIO_SECRET_KEY
+minio.bucket=ticket-attachments
+
+
+# -----------------------------------------
+# JWT Configuration
+# -----------------------------------------
+jwt.secret=YOUR_BASE64_ENCODED_JWT_SECRET_HERE
+jwt.expiration=86400000
+jwt.refresh-expiration=2592000000     
+
+# -----------------------------------------
+# Email Configuration
+# -----------------------------------------
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=YOUR_GMAIL_ADDRESS@gmail.com
+spring.mail.password=YOUR_GMAIL_APP_PASSWORD
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+
+# -----------------------------------------
+# Swagger Configuration
+# -----------------------------------------
+springdoc.swagger-ui.path=/swagger-ui.html
+springdoc.api-docs.enabled=true
+springdoc.swagger-ui.enabled=true

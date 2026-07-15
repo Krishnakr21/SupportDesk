@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Priorities</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="layout">
+    <div id="sidebar"></div>
+
+    <div class="main">
+        <h2>Manage Priorities</h2>
+
+        <!-- CREATE PRIORITY -->
+        <div class="card">
+            <h3>Create Priority</h3>
+            <input id="pName" placeholder="Priority name">
+            <input id="pSla" type="number" placeholder="SLA Hours">
+            <button class="btn" onclick="createPriority()">Create</button>
+        </div>
+
+        <!-- PRIORITY LIST -->
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>SLA (hrs)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="priorityTable">
+                <tr><td colspan="4">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin-priorities.js"></script>
+</body>
+</html>

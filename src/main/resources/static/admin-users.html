@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header"></div>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div id="sidebar"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h2>Manage Users</h2>
+
+        <div class="card">
+
+            <input
+                    type="text"
+                    id="search"
+                    placeholder="Search by name or email"
+                    oninput="loadUsers(0)"
+            >
+
+            <table>
+                <thead>
+                <tr>
+                    <th onclick="sort('fullName')">Name</th>
+                    <th>Email</th>
+                    <th onclick="sort('role')">Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody id="usersBody"></tbody>
+            </table>
+            <div class="pagination">
+                <button class="btn" id="prevBtn" onclick="prevPage()">Prev</button>
+                <span id="pageInfo">Page 1</span>
+                <button class="btn" id="nextBtn" onclick="nextPage()">Next</button>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin-users.js"></script>
+
+</body>
+</html>

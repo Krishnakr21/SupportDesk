@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="card auth-card">
+
+        <h2>Customer Registration</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="fullName" oninput="checkRegisterForm()">
+
+        <label>Email</label>
+        <input type="email" id="email" oninput="checkRegisterForm()">
+        <label>Password</label>
+        <div style="position: relative;">
+            <input type="password" id="password" oninput="checkRegisterForm()">
+            <span onclick="togglePasswordText(this, 'password')" class="password-toggle" style="z-index: 10;">Show</span>
+        </div>
+        <p style="font-size:0.75rem; color: var(--text-muted); margin-top:-10px; margin-bottom:18px;">
+            Password must contain uppercase, lowercase, and a number
+        </p>
+
+        <button class="btn" onclick="register(event)" disabled>Register</button>
+
+        <p id="error" class="form-error"></p>
+        <p id="success" class="form-success"></p>
+
+        <p class="form-footer">
+            Already registered?
+            <a href="index.html">Login here</a>
+        </p>
+
+    </div>
+</div>
+
+<script src="js/register.js?v=2.0"></script>
+</body>
+
+</html>

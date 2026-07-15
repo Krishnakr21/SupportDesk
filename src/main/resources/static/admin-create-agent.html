@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Agent</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="layout">
+    <div id="sidebar"></div>
+
+    <div class="main">
+        <h2>Create Agent</h2>
+
+        <div class="card" style="max-width:500px;">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Agent full name">
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Agent email">
+
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Temporary password">
+
+            <button class="btn" onclick="createAgent(event)">
+                Create Agent
+            </button>
+
+            <p id="message" style="margin-top:10px;"></p>
+        </div>
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/admin-create-agent.js"></script>
+</body>
+</html>

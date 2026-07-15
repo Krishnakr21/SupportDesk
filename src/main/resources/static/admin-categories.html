@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Categories</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="layout">
+    <div id="sidebar"></div>
+
+    <div class="main">
+        <h2>Manage Categories</h2>
+
+        <!-- CREATE CATEGORY -->
+        <div class="card">
+            <h3>Create Category</h3>
+            <input id="catName" placeholder="Category name">
+            <textarea id="catDesc" placeholder="Description"></textarea>
+            <button class="btn" onclick="createCategory()">Create</button>
+        </div>
+
+        <!-- CATEGORY LIST -->
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="categoryTable">
+                <tr><td colspan="3">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin-categories.js"></script>
+</body>
+</html>

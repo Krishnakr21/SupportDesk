@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket System – Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="card auth-card">
+
+        <h2>Login</h2>
+
+        <label>Email</label>
+        <input type="email" id="email" oninput="checkLoginForm()" autofocus>
+
+
+        <label>Password</label>
+        <div style="position: relative;">
+            <input type="password" id="password" oninput="checkLoginForm()">
+            <span
+                    onclick="togglePasswordText(this, 'password')"
+                    class="password-toggle"
+            >
+  Show
+</span>
+
+
+        </div>
+
+        <button class="btn" onclick="login(event)" disabled>Login</button>
+
+        <p id="error" class="form-error"></p>
+
+        <p class="form-footer">
+            Not registered?
+            <a href="login.html">Register here</a>
+        </p>
+
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard – Ticket System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="layout">
+    <div id="sidebar"></div>
+
+    <div class="main">
+
+        <!-- HEADER -->
+        <div class="ticket-header">
+            <h2>Dashboard</h2>
+            <p id="userInfo"></p>
+        </div>
+
+        <!-- DASHBOARD METRICS -->
+        <div class="card">
+            <h3>Overview</h3>
+            <div id="dashboardMetrics">
+                <!-- KPI boxes injected by JS -->
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="card">
+            <h3>Quick Actions</h3>
+
+            <button class="btn" onclick="goTickets()">View Tickets</button>
+            <button class="btn" id="exportBtn" style="display:none"
+                    onclick="exportTickets()">
+                Export Tickets (CSV)
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

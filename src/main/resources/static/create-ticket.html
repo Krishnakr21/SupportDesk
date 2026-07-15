@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Ticket</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="layout">
+    <div id="sidebar"></div>
+
+    <div class="main">
+        <h2>Create New Ticket</h2>
+
+        <div class="card">
+
+            <label>Title</label>
+            <input type="text" id="title" placeholder="Enter ticket title">
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Describe your issue"></textarea>
+
+            <label>Category</label>
+            <select id="categorySelect">
+                <option value="">Loading categories...</option>
+            </select>
+
+            <label>Priority</label>
+            <select id="prioritySelect">
+                <option value="">Loading priorities...</option>
+            </select>
+
+            <br><br>
+
+            <button class="btn" onclick="createTicket()">Create Ticket</button>
+
+            <p id="error" style="color:red;margin-top:10px;"></p>
+
+        </div>
+    </div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/create-ticket.js"></script>
+</body>
+</html>
