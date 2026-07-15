@@ -85,6 +85,9 @@ export default function Home() {
   const [ticketStatusFilter, setTicketStatusFilter] = useState('');
   const [ticketPriorityFilter, setTicketPriorityFilter] = useState('');
   const [ticketCategoryFilter, setTicketCategoryFilter] = useState('');
+  const [ticketStartDate, setTicketStartDate] = useState('');
+  const [ticketEndDate, setTicketEndDate] = useState('');
+  const [ticketSort, setTicketSort] = useState('createdAt,desc');
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [ticketsLoading, setTicketsLoading] = useState(false);
@@ -247,12 +250,14 @@ export default function Home() {
       const params = new URLSearchParams({
         page: page.toString(),
         size: '10',
-        sort: 'createdAt,desc'
+        sort: ticketSort
       });
       if (ticketSearch) params.append('keyword', ticketSearch);
       if (ticketStatusFilter) params.append('status', ticketStatusFilter);
       if (ticketPriorityFilter) params.append('priorityId', ticketPriorityFilter);
       if (ticketCategoryFilter) params.append('categoryId', ticketCategoryFilter);
+      if (ticketStartDate) params.append('startDate', ticketStartDate);
+      if (ticketEndDate) params.append('endDate', ticketEndDate);
 
       const res = await api.get(`/api/tickets/search?${params.toString()}`);
       setTickets(res.data.content);
@@ -261,9 +266,33 @@ export default function Home() {
     } catch (e) {
       console.error(e);
       showToast('Failed to load tickets', 'error');
-    } finally {
-      setTicketsLoading(false);
     }
+  };
+
+  const handleResetFilters = () => {
+    setTicketSearch('');
+    setTicketStatusFilter('');
+    setTicketPriorityFilter('');
+    setTicketCategoryFilter('');
+    setTicketStartDate('');
+    setTicketEndDate('');
+    setTicketSort('createdAt,desc');
+    
+    // Trigger load with empty states
+    const params = new URLSearchParams({
+      page: '0',
+      size: '10',
+      sort: 'createdAt,desc'
+    });
+    setTicketsLoading(true);
+    api.get(`/api/tickets/search?${params.toString()}`)
+      .then(res => {
+        setTickets(res.data.content);
+        setTotalPages(res.data.totalPages);
+        setCurrentPage(0);
+      })
+      .catch(() => showToast('Failed to load tickets', 'error'))
+      .finally(() => setTicketsLoading(false));
   };
 
   const handleTicketClick = async (ticketId) => {
@@ -547,7 +576,7 @@ export default function Home() {
     try {
       await api.post('/api/admin/priorities/create', {
         name: adminPriorityName,
-        weight: parseInt(adminPriorityWeight)
+        slaHours: parseInt(adminPriorityWeight)
       });
       setAdminPriorityName('');
       setAdminPriorityWeight(1);
@@ -561,10 +590,19 @@ export default function Home() {
   // Export spreadsheet report
   const handleExportReport = async () => {
     try {
-      window.open('/api/admin/reports/tickets', '_blank');
-      showToast('Report generated successfully', 'success');
+      const res = await api.get('/api/admin/reports/tickets', {
+        responseType: 'blob'
+      });
+      const url = window.URL.createObjectURL(new Blob([res.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `support_tickets_report_${new Date().toISOString().split('T')[0]}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('Report downloaded successfully', 'success');
     } catch (e) {
-      showToast('Failed to generate report', 'error');
+      showToast('Failed to download report', 'error');
     }
   };
 
@@ -645,7 +683,7 @@ export default function Home() {
                     required
                     value={authFullName}
                     onChange={(e) => setAuthFullName(e.target.value)}
-                    className="input-field pl-10"
+                    className="input-field pl-10 input-with-icon"
                     placeholder="John Doe"
                   />
                 </div>
@@ -661,7 +699,7 @@ export default function Home() {
                   required
                   value={authEmail}
                   onChange={(e) => setAuthEmail(e.target.value)}
-                  className="input-field pl-10"
+                  className="input-field pl-10 input-with-icon"
                   placeholder="name@example.com"
                 />
               </div>
@@ -676,7 +714,7 @@ export default function Home() {
                   required
                   value={authPassword}
                   onChange={(e) => setAuthPassword(e.target.value)}
-                  className="input-field pl-10"
+                  className="input-field pl-10 input-with-icon"
                   placeholder="••••••••"
                 />
               </div>
@@ -991,40 +1029,112 @@ export default function Home() {
               </div>
 
               {/* SEARCH & FILTER CONTROLS */}
-              <div className="glass-panel p-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
-                <div className="relative md:col-span-2">
-                  <Search className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
-                  <input
-                    type="text"
-                    value={ticketSearch}
-                    onChange={(e) => setTicketSearch(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && loadTickets(0)}
-                    placeholder="Search by keywords (hit Enter)..."
-                    className="input-field pl-10"
-                  />
+              <div className="glass-panel p-6 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+                  <div className="relative md:col-span-2">
+                    <Search className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
+                    <input
+                      type="text"
+                      value={ticketSearch}
+                      onChange={(e) => setTicketSearch(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && loadTickets(0)}
+                      placeholder="Search title / description..."
+                      className="input-field pl-10 input-with-icon"
+                    />
+                  </div>
+
+                  <div className="relative">
+                    <select
+                      value={ticketCategoryFilter}
+                      onChange={(e) => setTicketCategoryFilter(e.target.value)}
+                      className="input-field cursor-pointer"
+                    >
+                      <option value="">All Categories</option>
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.id}>{c.name}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="relative">
+                    <select
+                      value={ticketPriorityFilter}
+                      onChange={(e) => setTicketPriorityFilter(e.target.value)}
+                      className="input-field cursor-pointer"
+                    >
+                      <option value="">All Priorities</option>
+                      {priorities.map((p) => (
+                        <option key={p.id} value={p.id}>{p.name}</option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
-                <div className="relative">
-                  <select
-                    value={ticketStatusFilter}
-                    onChange={(e) => { setTicketStatusFilter(e.target.value); }}
-                    className="input-field appearance-none cursor-pointer"
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">From Date</label>
+                    <input
+                      type="date"
+                      value={ticketStartDate}
+                      onChange={(e) => setTicketStartDate(e.target.value)}
+                      className="input-field py-2 text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">To Date</label>
+                    <input
+                      type="date"
+                      value={ticketEndDate}
+                      onChange={(e) => setTicketEndDate(e.target.value)}
+                      className="input-field py-2 text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Status</label>
+                    <select
+                      value={ticketStatusFilter}
+                      onChange={(e) => setTicketStatusFilter(e.target.value)}
+                      className="input-field py-2 text-xs cursor-pointer animate-none"
+                    >
+                      <option value="">All Statuses</option>
+                      <option value="OPEN">Open</option>
+                      <option value="IN_PROGRESS">In Progress</option>
+                      <option value="RESOLVED">Resolved</option>
+                      <option value="CLOSED">Closed</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Sort By</label>
+                    <select
+                      value={ticketSort}
+                      onChange={(e) => setTicketSort(e.target.value)}
+                      className="input-field py-2 text-xs cursor-pointer"
+                    >
+                      <option value="createdAt,desc">Newest first</option>
+                      <option value="createdAt,asc">Oldest first</option>
+                      <option value="priority.slaHours,asc">Highest Priority</option>
+                      <option value="priority.slaHours,desc">Lowest Priority</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex justify-end space-x-2 pt-2">
+                  <button
+                    onClick={handleResetFilters}
+                    className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-lg text-xs font-bold transition-all"
                   >
-                    <option value="">All Statuses</option>
-                    <option value="OPEN">Open</option>
-                    <option value="IN_PROGRESS">In Progress</option>
-                    <option value="RESOLVED">Resolved</option>
-                    <option value="CLOSED">Closed</option>
-                  </select>
+                    Reset Filters
+                  </button>
+                  <button
+                    onClick={() => loadTickets(0)}
+                    className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition-all shadow-md shadow-indigo-600/10"
+                  >
+                    Apply Filters
+                  </button>
                 </div>
-
-                <button 
-                  onClick={() => loadTickets(0)}
-                  className="w-full flex items-center justify-center space-x-2 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold transition-all shadow-lg shadow-indigo-600/20"
-                >
-                  <Filter className="h-4 w-4" />
-                  <span>Apply Filters</span>
-                </button>
               </div>
 
               {/* TICKETS TABLE RENDER */}
@@ -1850,7 +1960,7 @@ export default function Home() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-400 mb-1">Hierarchy Weight (Int)</label>
+                    <label className="block text-xs font-bold text-slate-400 mb-1">SLA Resolution Time (Hours)</label>
                     <input
                       type="number"
                       required
@@ -1874,7 +1984,7 @@ export default function Home() {
                       <div key={p.id} className="flex justify-between items-center bg-slate-900/60 p-3 rounded-lg border border-slate-900 text-sm">
                         <span className="font-bold text-white">{p.name}</span>
                         <span className="text-xs bg-indigo-500/10 text-indigo-400 font-semibold px-2 py-0.5 rounded border border-indigo-500/20">
-                          Weight: {p.weight}
+                          SLA: {p.slaHours} hours
                         </span>
                       </div>
                     ))}
